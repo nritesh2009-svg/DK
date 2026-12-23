@@ -1,0 +1,6 @@
+{
+  "name": "DK Dental Clinic and Oral Cancer Screening Centre",
+  "description": "Gentle dentistry, one-sitting RCT, cavity fillings, and early oral cancer screening in Mohaddipur, Gorakhpur by Dr. Rajnish Pandey.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
