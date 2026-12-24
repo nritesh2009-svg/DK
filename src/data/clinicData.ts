@@ -1,3 +1,9 @@
+const BASE_URL =
+  (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || './';
+
+export const assetPath = (filename: string): string =>
+  `${BASE_URL.endsWith('/') ? BASE_URL : `${BASE_URL}/`}assets/aistudio/${filename}`;
+
 export type ServiceCategory =
   | 'All'
   | 'Screening & Diagnostics'
@@ -90,13 +96,13 @@ export const CLINIC_INFO = {
     'https://www.google.com/maps/embed?pb=!1m16!1m11!1m3!1d3!2d83.40221199999999!3d26.7499342!2m2!1f0!2f90!3m2!1i1024!2i768!4f75!3m3!1m2!1s0x39914499fb21b839%3A0xc93cff42d6fc0275!2sDK%20Dental%20Clinic%20and%20Oral%20Cancer%20Screening%20Centre!4v1798029976608',
   directionsUrl:
     'https://www.google.com/maps/search/?api=1&query=DK+Dental+Clinic+and+Oral+Cancer+Screening+Centre+Mohaddipur+Gorakhpur+273009',
-  logoImage: '/assets/aistudio/image_481b6947.png',
-  heroDoctorImage: '/assets/aistudio/image_33e873df.png',
-  doctorPortraitReal: '/assets/aistudio/image_dc6086a8.png',
-  clinicMicroscopeImage: '/assets/aistudio/image_09b4c96b.png',
-  familyCareImage: '/assets/aistudio/image_a763177d.png',
-  servicesOverviewImage: '/assets/aistudio/image_41d27650.png',
-  classicBannerImage: '/assets/aistudio/image_1ebf415b.png',
+  logoImage: assetPath('image_481b6947.png'),
+  heroDoctorImage: assetPath('image_33e873df.png'),
+  doctorPortraitReal: assetPath('image_dc6086a8.png'),
+  clinicMicroscopeImage: assetPath('image_09b4c96b.png'),
+  familyCareImage: assetPath('image_a763177d.png'),
+  servicesOverviewImage: assetPath('image_41d27650.png'),
+  classicBannerImage: assetPath('image_1ebf415b.png'),
 } as const;
 
 export const HIGHLIGHTS = [
@@ -489,7 +495,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Modern Treatment Suite',
     caption: 'Bright, calm consultation operatory equipped with digital panoramic imaging review.',
     category: 'Clinic & Care',
-    src: CLINIC_INFO.heroDoctorImage,
+    src: assetPath('image_33e873df.png'),
     alt: 'DK Dental Clinic and Oral Cancer Screening Centre modern operatory in Gorakhpur',
     objectPositionClass: 'object-[18%_20%]',
   },
@@ -498,7 +504,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Dr. Rajnish Pandey at the Clinic',
     caption: 'Lead Dentist dedicated to calm, transparent explanations before every procedure.',
     category: 'Clinic & Care',
-    src: CLINIC_INFO.doctorPortraitReal,
+    src: assetPath('image_dc6086a8.png'),
     alt: 'Dr. Rajnish Pandey standing inside DK Dental Clinic Gorakhpur',
     objectPositionClass: 'object-[50%_15%]',
   },
@@ -507,7 +513,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Microscope-Assisted Dentistry',
     caption: 'Optical magnification supporting precision one-sitting root canals and oral checks.',
     category: 'Technology',
-    src: CLINIC_INFO.clinicMicroscopeImage,
+    src: assetPath('image_09b4c96b.png'),
     alt: 'Dr. Rajnish Pandey with dental operating microscope',
     objectPositionClass: 'object-[22%_68%]',
     scaleClass: 'scale-[1.22] origin-bottom-left',
@@ -517,7 +523,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'DK Dental Clinic Signage',
     caption: 'Recognizable clinic identity trusted across generations in Mohaddipur, Gorakhpur.',
     category: 'Brand',
-    src: CLINIC_INFO.classicBannerImage,
+    src: assetPath('image_1ebf415b.png'),
     alt: 'DK Dental Clinic banner signage',
     objectPositionClass: 'object-center',
   },
@@ -526,7 +532,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Official Clinic Identity',
     caption: 'DK Dental Clinic & Oral Cancer Screening Centre — Mohaddipur, Gorakhpur.',
     category: 'Brand',
-    src: CLINIC_INFO.logoImage,
+    src: assetPath('image_481b6947.png'),
     alt: 'DK Dental Clinic and Oral Cancer Screening Centre official logo',
     objectPositionClass: 'object-center',
   },
@@ -535,7 +541,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Comprehensive Care Pillars',
     caption: 'Painless procedures, fillings, cosmetic dentistry, emergency relief & oral screening.',
     category: 'Technology',
-    src: CLINIC_INFO.servicesOverviewImage,
+    src: assetPath('image_41d27650.png'),
     alt: 'DK Dental Clinic comprehensive care overview',
     objectPositionClass: 'object-top',
   },
@@ -550,7 +556,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     publishedDate: 'March 2026',
     excerpt:
       'Persistent mouth ulcers, white or red patches, or painless lumps often go unnoticed. Learn when a 20-minute screening brings real peace of mind.',
-    imageSrc: CLINIC_INFO.heroDoctorImage,
+    imageSrc: assetPath('image_33e873df.png'),
     imageAlt: 'Oral cancer screening consultation at DK Dental Clinic Gorakhpur',
     objectPositionClass: 'object-[0%_20%]',
     paragraphs: [
@@ -572,7 +578,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     publishedDate: 'February 2026',
     excerpt:
       'Worried about root canal discomfort or multiple clinic trips? Here is how modern anesthesia and step-by-step communication make RCT calm and swift.',
-    imageSrc: CLINIC_INFO.clinicMicroscopeImage,
+    imageSrc: assetPath('image_09b4c96b.png'),
     imageAlt: 'Microscope-assisted root canal precision equipment',
     objectPositionClass: 'object-[22%_68%]',
     paragraphs: [
@@ -594,7 +600,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     publishedDate: 'January 2026',
     excerpt:
       'Small cavities rarely hurt until decay reaches the nerve. Conservative composite fillings blend seamlessly while preserving healthy enamel.',
-    imageSrc: CLINIC_INFO.doctorPortraitReal,
+    imageSrc: assetPath('image_dc6086a8.png'),
     imageAlt: 'Dr. Rajnish Pandey consultation room in Mohaddipur',
     objectPositionClass: 'object-[50%_15%]',
     paragraphs: [
